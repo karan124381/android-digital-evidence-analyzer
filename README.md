@@ -1,4 +1,6 @@
-# Android Digital Evidence Analyzer — Digital Forensics PBL Workspace
+# android-digital-evidence-analyzer
+
+## Android Digital Evidence Analyzer — Digital Forensics PBL Workspace
 
 A local-first, project-based-learning workspace for a short Android evidence review demonstration and formal digital-forensics exports. It analyzes instructor-provided or synthetic evidence, calculates SHA-256 digests, correlates supported timestamps into a UTC timeline, and produces a structured HTML report.
 
