@@ -1,0 +1,23 @@
+# Python environments, bytecode, and test/build output
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+build/
+dist/
+
+# Local secrets and editor/OS metadata
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Evidence acquired from real devices must not be published by default
+/adb_evidence/

@@ -1,0 +1,532 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Android Digital Evidence Analyzer — Forensic Report</title>
+<style>
+body{font:14px/1.55 Arial,sans-serif;color:#202b3c;max-width:1240px;margin:32px auto;padding:0 22px}
+h1{color:#12345a;margin-bottom:4px}h2{border-bottom:2px solid #dce5ef;padding:7px 0;margin-top:30px}
+.meta,.summary,.callout{background:#f2f6fa;padding:14px 18px;border-radius:8px}
+.summary{display:flex;gap:24px;flex-wrap:wrap}.summary strong{display:block;font-size:21px;color:#135a8a}
+.data-table{border-collapse:collapse;width:100%;font-size:12px;overflow-wrap:anywhere}
+.data-table th{background:#e8eff6;text-align:left}.data-table th,.data-table td{padding:7px;border:1px solid #d5dee8;vertical-align:top}
+.data-table tr:nth-child(even){background:#f8fafc}.empty,.note{color:#667085}.note{font-size:12px}
+</style></head><body>
+<h1>Digital Forensic Examination Report</h1>
+<p class="meta"><strong>Project:</strong> Android Digital Evidence Analyzer<br>
+<strong>Report generated:</strong> 2026-11-29 07:23:23 UTC<br>
+<strong>Evidence source:</strong> demo_evidence<br>
+<strong>Scope:</strong> Review of provided SQLite artifacts, images/EXIF, device information, and staged files.</p>
+<div class="summary">
+<div><strong>5</strong>Evidence files</div>
+<div><strong>85,247</strong>Evidence bytes</div>
+<div><strong>5</strong>Messages</div>
+<div><strong>2</strong>Flagged messages</div>
+<div><strong>5</strong>Calls</div>
+<div><strong>2</strong>Images</div>
+<div><strong>20</strong>Timeline events</div></div>
+<h2>Case Summary, Scope & Method</h2>
+<p>This report summarizes artifacts identified by the configured parsers in the selected evidence folder. SQLite databases were opened read-only; image metadata was inspected with Pillow; SHA-256 was calculated for each evidence file. The report does not imply that the examined data is complete, authentic, or attributable to a particular person.</p>
+<p class="callout"><strong>Interpretation:</strong> Correlate artifacts across independent sources, document alternative explanations, and verify timestamps/time zones before drawing conclusions. A keyword flag is an investigative lead only.</p>
+<section><h2>1. Messages</h2><p>SMS/message artifacts and keyword-based flagged alerts. Keyword matches require human review and do not establish intent.</p><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>address</th>
+      <th>date</th>
+      <th>type</th>
+      <th>body</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>+1-555-0101</td>
+      <td>2025-03-05 09:14:00</td>
+      <td>received</td>
+      <td>Can we meet near the station after work?</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>+1-555-0102</td>
+      <td>2025-03-05 10:32:00</td>
+      <td>sent</td>
+      <td>Please confirm the bank transfer reference.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>+1-555-0101</td>
+      <td>2025-03-05 11:08:00</td>
+      <td>received</td>
+      <td>I will send the password in a separate message.</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>+1-555-0103</td>
+      <td>2025-03-06 15:45:00</td>
+      <td>received</td>
+      <td>Thanks, see you tomorrow.</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>+1-555-0102</td>
+      <td>2025-03-07 08:20:00</td>
+      <td>sent</td>
+      <td>The report is ready for review.</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>2. Call Logs &amp; Contacts</h2><p>Call and contact records are displayed as separate source tables; no unsupported row-level join is inferred.</p><h3>Call logs</h3><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>number</th>
+      <th>date</th>
+      <th>duration_seconds</th>
+      <th>type</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>+1-555-0101</td>
+      <td>2025-03-05 09:00:00</td>
+      <td>245</td>
+      <td>Incoming</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>+1-555-0102</td>
+      <td>2025-03-05 10:10:00</td>
+      <td>82</td>
+      <td>Outgoing</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>+1-555-0103</td>
+      <td>2025-03-06 12:30:00</td>
+      <td>0</td>
+      <td>Missed</td>
+    </tr>
+    <tr>
+      <td>4</td>
+      <td>+1-555-0101</td>
+      <td>2025-03-07 17:20:00</td>
+      <td>510</td>
+      <td>Incoming</td>
+    </tr>
+    <tr>
+      <td>5</td>
+      <td>+1-555-0102</td>
+      <td>2025-03-08 14:02:00</td>
+      <td>135</td>
+      <td>Outgoing</td>
+    </tr>
+  </tbody>
+</table><h3>Contacts</h3><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>name</th>
+      <th>phone</th>
+      <th>email</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>Alex Morgan</td>
+      <td>+1-555-0101</td>
+      <td>alex@example.test</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>Taylor Reed</td>
+      <td>+1-555-0102</td>
+      <td>taylor@example.test</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>Jordan Lee</td>
+      <td>+1-555-0103</td>
+      <td>jordan@example.test</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>3. Media/EXIF</h2><p>Image properties and available EXIF values. EXIF timestamps and device clocks may be altered or misconfigured.</p><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>File</th>
+      <th>Format</th>
+      <th>Resolution</th>
+      <th>Camera make</th>
+      <th>Camera model</th>
+      <th>EXIF timestamp</th>
+      <th>File size (bytes)</th>
+      <th>Metadata note</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>images\city_street.jpg</td>
+      <td>JPEG</td>
+      <td>960 × 640</td>
+      <td>Not available</td>
+      <td>Demo Android Device</td>
+      <td>2025:03:05 09:30:00</td>
+      <td>28913</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td>images\park_visit.jpg</td>
+      <td>JPEG</td>
+      <td>960 × 640</td>
+      <td>Not available</td>
+      <td>Demo Android Device</td>
+      <td>2025:03:06 16:15:00</td>
+      <td>27231</td>
+      <td></td>
+    </tr>
+  </tbody>
+</table></section><section><h2>4. App Activity</h2><p>Application-related activity extracted from recognized SQLite tables.</p><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>timestamp</th>
+      <th>package_name</th>
+      <th>event</th>
+      <th>details</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>2025-03-05T08:55:00Z</td>
+      <td>com.example.browser</td>
+      <td>foreground</td>
+      <td>Browser opened by demo user</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>2025-03-05T09:05:00Z</td>
+      <td>com.example.drive</td>
+      <td>file_view</td>
+      <td>Quarterly-plan-demo.pdf viewed</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>2025-03-06T14:20:00Z</td>
+      <td>com.example.files</td>
+      <td>file_open</td>
+      <td>Shared project folder opened</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>5. Device/System Logs</h2><p>ADB properties and recognized system/event-log artifacts are reported separately.</p><h3>ADB device properties</h3><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Property</th>
+      <th>Value</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>serial</td>
+      <td>DEMO-DEVICE-001</td>
+    </tr>
+    <tr>
+      <td>manufacturer</td>
+      <td>Demo Manufacturer</td>
+    </tr>
+    <tr>
+      <td>model</td>
+      <td>Synthetic Android Device</td>
+    </tr>
+    <tr>
+      <td>android_version</td>
+      <td>14 (synthetic)</td>
+    </tr>
+    <tr>
+      <td>build_fingerprint</td>
+      <td>demo/synthetic/device:14/DEMO/001:userdebug/test-keys</td>
+    </tr>
+    <tr>
+      <td>note</td>
+      <td>Fictional values created for demonstration only.</td>
+    </tr>
+  </tbody>
+</table><h3>System log records</h3><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>timestamp</th>
+      <th>source</th>
+      <th>event</th>
+      <th>severity</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>2025-03-05T08:50:00Z</td>
+      <td>Android system</td>
+      <td>Device unlocked</td>
+      <td>info</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>2025-03-05T09:02:00Z</td>
+      <td>Android system</td>
+      <td>Wi-Fi connected to DemoNetwork</td>
+      <td>info</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>2025-03-06T18:10:00Z</td>
+      <td>Android system</td>
+      <td>USB storage connection recorded (synthetic)</td>
+      <td>notice</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>6. Integrity/Staging</h2><p>SHA-256 inventory and recognized staging/file-activity rows. Staging labels are source-derived, not conclusions.</p><h3>Evidence file hashes</h3><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>File</th>
+      <th>Size (bytes)</th>
+      <th>SHA-256</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>android_evidence.db</td>
+      <td>28672</td>
+      <td>3890e2d815e63194b0ba83b4e44427f29336ff82f4e03c5a32a53316e0e05e2c</td>
+    </tr>
+    <tr>
+      <td>device_info.json</td>
+      <td>301</td>
+      <td>9e316c171145558e44f1635503d8ade1eff8ecbaaaaa5316b85318d636feda56</td>
+    </tr>
+    <tr>
+      <td>images\city_street.jpg</td>
+      <td>28913</td>
+      <td>255c570d81c09c23c4a975297c3279c69506bdfdf7c28ffe2c60b000de7cb54b</td>
+    </tr>
+    <tr>
+      <td>images\park_visit.jpg</td>
+      <td>27231</td>
+      <td>13eeddd21901eac58cfaca46a84444def593c7095fdea931b473173ec8002c79</td>
+    </tr>
+    <tr>
+      <td>README.txt</td>
+      <td>130</td>
+      <td>89b5c393563e99dc4a6c748d006c04f373d06576bb4d9b99d7fa10427edbac9b</td>
+    </tr>
+  </tbody>
+</table><h3>Staging artifacts</h3><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>timestamp</th>
+      <th>file_name</th>
+      <th>action</th>
+      <th>location</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>1</td>
+      <td>2025-03-06T17:42:00Z</td>
+      <td>quarterly-plan-demo.pdf</td>
+      <td>copied (synthetic)</td>
+      <td>Download/demo-transfer/</td>
+    </tr>
+    <tr>
+      <td>2</td>
+      <td>2025-03-06T17:44:00Z</td>
+      <td>archive-demo.zip</td>
+      <td>created (synthetic)</td>
+      <td>Download/demo-transfer/</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>7. Flagged Messages</h2><p>Heuristic keyword matches included for analyst triage.</p><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>id</th>
+      <th>address</th>
+      <th>date</th>
+      <th>type</th>
+      <th>body</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2</td>
+      <td>+1-555-0102</td>
+      <td>2025-03-05 10:32:00</td>
+      <td>sent</td>
+      <td>Please confirm the bank transfer reference.</td>
+    </tr>
+    <tr>
+      <td>3</td>
+      <td>+1-555-0101</td>
+      <td>2025-03-05 11:08:00</td>
+      <td>received</td>
+      <td>I will send the password in a separate message.</td>
+    </tr>
+  </tbody>
+</table></section><section><h2>8. Master Timeline</h2><p>Chronologically sorted artifacts with normalized UTC timestamps.</p><table class="dataframe data-table">
+  <thead>
+    <tr style="text-align: right;">
+      <th>Timestamp_UTC</th>
+      <th>Source</th>
+      <th>Description</th>
+      <th>Relevance</th>
+      <th>Confidence</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>2025-03-05T08:50:00+00:00</td>
+      <td>Device/system log</td>
+      <td>System event — id: 1; source: Android system; event: Device unlocked; severity: info</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T08:55:00+00:00</td>
+      <td>App activity</td>
+      <td>Application activity — id: 1; package_name: com.example.browser; event: foreground; details: Browser opened by demo user</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T09:00:00+00:00</td>
+      <td>Call log</td>
+      <td>Call record — id: 1; number: +1-555-0101; duration_seconds: 245; type: Incoming</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T09:02:00+00:00</td>
+      <td>Device/system log</td>
+      <td>System event — id: 2; source: Android system; event: Wi-Fi connected to DemoNetwork; severity: info</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T09:05:00+00:00</td>
+      <td>App activity</td>
+      <td>Application activity — id: 2; package_name: com.example.drive; event: file_view; details: Quarterly-plan-demo.pdf viewed</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T09:14:00+00:00</td>
+      <td>SMS</td>
+      <td>Message artifact — id: 1; address: +1-555-0101; type: received; body: Can we meet near the station after work?</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T09:30:00+00:00</td>
+      <td>Image EXIF</td>
+      <td>Image timestamp for images\city_street.jpg (960 × 640)</td>
+      <td>Media metadata; device clock/timezone not independently verified</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T10:10:00+00:00</td>
+      <td>Call log</td>
+      <td>Call record — id: 2; number: +1-555-0102; duration_seconds: 82; type: Outgoing</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T10:32:00+00:00</td>
+      <td>SMS</td>
+      <td>Message artifact — id: 2; address: +1-555-0102; type: sent; body: Please confirm the bank transfer reference.</td>
+      <td>Keyword match: flagged for review</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-05T11:08:00+00:00</td>
+      <td>SMS</td>
+      <td>Message artifact — id: 3; address: +1-555-0101; type: received; body: I will send the password in a separate message.</td>
+      <td>Keyword match: flagged for review</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-06T12:30:00+00:00</td>
+      <td>Call log</td>
+      <td>Call record — id: 3; number: +1-555-0103; duration_seconds: 0; type: Missed</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-06T14:20:00+00:00</td>
+      <td>App activity</td>
+      <td>Application activity — id: 3; package_name: com.example.files; event: file_open; details: Shared project folder opened</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>2025-03-06T15:45:00+00:00</td>
+      <td>SMS</td>
+      <td>Message artifact — id: 4; address: +1-555-0103; type: received; body: Thanks, see you tomorrow.</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-06T16:15:00+00:00</td>
+      <td>Image EXIF</td>
+      <td>Image timestamp for images\park_visit.jpg (960 × 640)</td>
+      <td>Media metadata; device clock/timezone not independently verified</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-06T17:42:00+00:00</td>
+      <td>File staging</td>
+      <td>File activity — id: 1; file_name: quarterly-plan-demo.pdf; action: copied (synthetic); location: Download/demo-transfer/</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>2025-03-06T17:44:00+00:00</td>
+      <td>File staging</td>
+      <td>File activity — id: 2; file_name: archive-demo.zip; action: created (synthetic); location: Download/demo-transfer/</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>2025-03-06T18:10:00+00:00</td>
+      <td>Device/system log</td>
+      <td>System event — id: 3; source: Android system; event: USB storage connection recorded (synthetic); severity: notice</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>High</td>
+    </tr>
+    <tr>
+      <td>2025-03-07T08:20:00+00:00</td>
+      <td>SMS</td>
+      <td>Message artifact — id: 5; address: +1-555-0102; type: sent; body: The report is ready for review.</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-07T17:20:00+00:00</td>
+      <td>Call log</td>
+      <td>Call record — id: 4; number: +1-555-0101; duration_seconds: 510; type: Incoming</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>Medium</td>
+    </tr>
+    <tr>
+      <td>2025-03-08T14:02:00+00:00</td>
+      <td>Call log</td>
+      <td>Call record — id: 5; number: +1-555-0102; duration_seconds: 135; type: Outgoing</td>
+      <td>Contextual artifact; interpret with corroborating evidence</td>
+      <td>Medium</td>
+    </tr>
+  </tbody>
+</table></section>
+<h2>Limitations & Recommendations</h2>
+<ul><li>This educational analyzer is not a validated acquisition tool and does not provide a complete forensic chain of custody or write-blocked acquisition.</li>
+<li>Only recognized SQLite table aliases and supported image formats are parsed. Encrypted, deleted, unsupported, or malformed artifacts may be absent.</li>
+<li>Naive timestamps are treated as UTC for timeline normalization; the source device timezone and clock accuracy are not independently validated.</li>
+<li>For formal cases, preserve originals, document each transfer and handler, use validated forensic tools, independently verify hashes, redact sensitive data, and have a qualified examiner review findings.</li></ul>
+<p class="note">Evidence register: 02_evidence_register.csv · Master timeline: 04_master_timeline.csv · Reproducibility log: 09_integrity_reproducibility.txt</p>
+</body></html>

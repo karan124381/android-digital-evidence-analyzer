@@ -1,0 +1,8 @@
+{
+  "serial": "DEMO-DEVICE-001",
+  "manufacturer": "Demo Manufacturer",
+  "model": "Synthetic Android Device",
+  "android_version": "14 (synthetic)",
+  "build_fingerprint": "demo/synthetic/device:14/DEMO/001:userdebug/test-keys",
+  "note": "Fictional values created for demonstration only."
+}

@@ -1,0 +1,40 @@
+ANDROID DIGITAL EVIDENCE ANALYZER — INTEGRITY & REPRODUCIBILITY
+Generated UTC: 2026-11-29T07:23:23+00:00
+Python: 3.11.9
+Python executable: python.exe
+SQLite runtime: 3.45.1
+Evidence source: demo_evidence
+
+Libraries:
+  streamlit==1.67.0
+  pandas==2.3.3
+  Pillow==12.3.0
+
+Commands / workflow:
+  1. python sample_data_generator.py demo_evidence
+  2. core.deliverables.generate_deliverables(evidence_root, deliverables/)
+
+Folder index:
+  app.py — Streamlit dashboard
+  core/ — acquisition helpers, artifact analysis, timeline and report generation
+  deliverables/01_forensic_report.html — structured investigation report
+  deliverables/02_evidence_register.csv — evidence inventory and SHA-256
+  deliverables/04_master_timeline.csv — normalized event timeline
+  deliverables/09_integrity_reproducibility.txt — this log
+
+Final evidence-file SHA-256 hashes (deliverables folder excluded):
+  3890e2d815e63194b0ba83b4e44427f29336ff82f4e03c5a32a53316e0e05e2c  android_evidence.db
+  9e316c171145558e44f1635503d8ade1eff8ecbaaaaa5316b85318d636feda56  device_info.json
+  255c570d81c09c23c4a975297c3279c69506bdfdf7c28ffe2c60b000de7cb54b  images\city_street.jpg
+  13eeddd21901eac58cfaca46a84444def593c7095fdea931b473173ec8002c79  images\park_visit.jpg
+  89b5c393563e99dc4a6c748d006c04f373d06576bb4d9b99d7fa10427edbac9b  README.txt
+
+Generated deliverable SHA-256 hashes (this log excluded to avoid self-reference):
+  d857660e01c37525c33368f8b7ba2c008c9ab4ceaf5946488d87b56e7754a05b  01_forensic_report.html
+  1207ae5656823491d97266ace0f690b1c6276cc5cf9eead62169542ef2f4c4c9  02_evidence_register.csv
+  9e48b0ccc84c690d2125359170b8b65b9206401ccf725309c75b62c4045f3150  04_master_timeline.csv
+
+Reproduction notes:
+  Naive artifact timestamps are interpreted as UTC; timestamps carrying an explicit offset are converted to UTC.
+  A hash establishes byte-level identity, not acquisition authenticity or chain of custody.
+  The reproducibility log cannot include its own SHA-256 without a recursive/self-referential value.

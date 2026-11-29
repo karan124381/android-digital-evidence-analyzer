@@ -1,0 +1,21 @@
+﻿Timestamp_UTC,Source,Description,Relevance,Confidence
+2025-03-05T08:50:00+00:00,Device/system log,System event — id: 1; source: Android system; event: Device unlocked; severity: info,Contextual artifact; interpret with corroborating evidence,High
+2025-03-05T08:55:00+00:00,App activity,Application activity — id: 1; package_name: com.example.browser; event: foreground; details: Browser opened by demo user,Contextual artifact; interpret with corroborating evidence,High
+2025-03-05T09:00:00+00:00,Call log,Call record — id: 1; number: +1-555-0101; duration_seconds: 245; type: Incoming,Contextual artifact; interpret with corroborating evidence,Medium
+2025-03-05T09:02:00+00:00,Device/system log,System event — id: 2; source: Android system; event: Wi-Fi connected to DemoNetwork; severity: info,Contextual artifact; interpret with corroborating evidence,High
+2025-03-05T09:05:00+00:00,App activity,Application activity — id: 2; package_name: com.example.drive; event: file_view; details: Quarterly-plan-demo.pdf viewed,Contextual artifact; interpret with corroborating evidence,High
+2025-03-05T09:14:00+00:00,SMS,Message artifact — id: 1; address: +1-555-0101; type: received; body: Can we meet near the station after work?,Contextual artifact; interpret with corroborating evidence,Medium
+2025-03-05T09:30:00+00:00,Image EXIF,Image timestamp for images\city_street.jpg (960 × 640),Media metadata; device clock/timezone not independently verified,Medium
+2025-03-05T10:10:00+00:00,Call log,Call record — id: 2; number: +1-555-0102; duration_seconds: 82; type: Outgoing,Contextual artifact; interpret with corroborating evidence,Medium
+2025-03-05T10:32:00+00:00,SMS,Message artifact — id: 2; address: +1-555-0102; type: sent; body: Please confirm the bank transfer reference.,Keyword match: flagged for review,Medium
+2025-03-05T11:08:00+00:00,SMS,Message artifact — id: 3; address: +1-555-0101; type: received; body: I will send the password in a separate message.,Keyword match: flagged for review,Medium
+2025-03-06T12:30:00+00:00,Call log,Call record — id: 3; number: +1-555-0103; duration_seconds: 0; type: Missed,Contextual artifact; interpret with corroborating evidence,Medium
+2025-03-06T14:20:00+00:00,App activity,Application activity — id: 3; package_name: com.example.files; event: file_open; details: Shared project folder opened,Contextual artifact; interpret with corroborating evidence,High
+2025-03-06T15:45:00+00:00,SMS,"Message artifact — id: 4; address: +1-555-0103; type: received; body: Thanks, see you tomorrow.",Contextual artifact; interpret with corroborating evidence,Medium
+2025-03-06T16:15:00+00:00,Image EXIF,Image timestamp for images\park_visit.jpg (960 × 640),Media metadata; device clock/timezone not independently verified,Medium
+2025-03-06T17:42:00+00:00,File staging,File activity — id: 1; file_name: quarterly-plan-demo.pdf; action: copied (synthetic); location: Download/demo-transfer/,Contextual artifact; interpret with corroborating evidence,High
+2025-03-06T17:44:00+00:00,File staging,File activity — id: 2; file_name: archive-demo.zip; action: created (synthetic); location: Download/demo-transfer/,Contextual artifact; interpret with corroborating evidence,High
+2025-03-06T18:10:00+00:00,Device/system log,System event — id: 3; source: Android system; event: USB storage connection recorded (synthetic); severity: notice,Contextual artifact; interpret with corroborating evidence,High
+2025-03-07T08:20:00+00:00,SMS,Message artifact — id: 5; address: +1-555-0102; type: sent; body: The report is ready for review.,Contextual artifact; interpret with corroborating evidence,Medium
+2025-03-07T17:20:00+00:00,Call log,Call record — id: 4; number: +1-555-0101; duration_seconds: 510; type: Incoming,Contextual artifact; interpret with corroborating evidence,Medium
+2025-03-08T14:02:00+00:00,Call log,Call record — id: 5; number: +1-555-0102; duration_seconds: 135; type: Outgoing,Contextual artifact; interpret with corroborating evidence,Medium

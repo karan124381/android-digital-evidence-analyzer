@@ -1,0 +1,6 @@
+﻿Evidence_ID,File_Name,Relative_Path,Size_Bytes,SHA256,Acquisition_UTC,Register_UTC,Source,Notes
+EV-001,android_evidence.db,android_evidence.db,28672,3890e2d815e63194b0ba83b4e44427f29336ff82f4e03c5a32a53316e0e05e2c,,2026-11-29T07:23:23+00:00,demo_evidence,Acquisition time and custody transfers were not supplied; source bytes were not modified by analysis.
+EV-002,device_info.json,device_info.json,301,9e316c171145558e44f1635503d8ade1eff8ecbaaaaa5316b85318d636feda56,,2026-11-29T07:23:23+00:00,demo_evidence,Acquisition time and custody transfers were not supplied; source bytes were not modified by analysis.
+EV-003,city_street.jpg,images\city_street.jpg,28913,255c570d81c09c23c4a975297c3279c69506bdfdf7c28ffe2c60b000de7cb54b,,2026-11-29T07:23:23+00:00,demo_evidence,Acquisition time and custody transfers were not supplied; source bytes were not modified by analysis.
+EV-004,park_visit.jpg,images\park_visit.jpg,27231,13eeddd21901eac58cfaca46a84444def593c7095fdea931b473173ec8002c79,,2026-11-29T07:23:23+00:00,demo_evidence,Acquisition time and custody transfers were not supplied; source bytes were not modified by analysis.
+EV-005,README.txt,README.txt,130,89b5c393563e99dc4a6c748d006c04f373d06576bb4d9b99d7fa10427edbac9b,,2026-11-29T07:23:23+00:00,demo_evidence,Acquisition time and custody transfers were not supplied; source bytes were not modified by analysis.
